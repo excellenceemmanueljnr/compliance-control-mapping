@@ -1,0 +1,49 @@
+framework_id,control_code,title,summary
+ISO27001,A.5.1,Policies for information security,Define approve communicate and review information security policies.
+ISO27001,A.5.15,Access control,Establish and implement rules for physical and logical access based on business and security needs.
+ISO27001,A.5.23,Information security for use of cloud services,Govern acquisition use management and exit from cloud services.
+ISO27001,A.5.19,Information security in supplier relationships,Manage information security risks arising from suppliers and service providers.
+ISO27001,A.5.24,Information security incident management planning and preparation,Prepare roles processes and resources for managing security incidents.
+ISO27001,A.5.30,ICT readiness for business continuity,Plan and maintain ICT readiness that supports continuity objectives.
+ISO27001,A.8.8,Management of technical vulnerabilities,Identify evaluate and address technical vulnerabilities.
+ISO27001,A.8.9,Configuration management,Establish document implement monitor and review secure configurations.
+ISO27001,A.8.13,Information backup,Maintain and test backups according to policy and business requirements.
+ISO27001,A.8.15,Logging,Produce protect store and analyze logs of relevant activities and events.
+ISO27001,A.8.25,Secure development life cycle,Define and apply security rules throughout system and software development.
+ISO27001,A.8.28,Secure coding,Apply secure coding principles during software development.
+NISTCSF,GV.PO-01,Policy for managing cybersecurity risks,Establish policy for managing cybersecurity risks.
+NISTCSF,PR.AA-05,Access permissions and authorizations,Define manage enforce and review access permissions using least privilege and separation of duties.
+NISTCSF,GV.SC-07,Third-party risks,Understand record prioritize assess respond to and monitor third-party risks.
+NISTCSF,GV.SC-08,Supplier contract requirements,Use contractual requirements to address cybersecurity risks in supplier relationships.
+NISTCSF,GV.SC-10,Supply chain plans,Include cybersecurity supply chain plans in security and incident programs.
+NISTCSF,RS.MA-01,Incident response plan execution,Execute the incident response plan in coordination with relevant parties.
+NISTCSF,RC.RP-01,Recovery plan execution,Execute the recovery portion of the incident response plan.
+NISTCSF,ID.RA-01,Vulnerability identification,Identify record and characterize vulnerabilities in assets.
+NISTCSF,ID.RA-08,Vulnerability disclosure processes,Establish processes to receive analyze and respond to vulnerability disclosures.
+NISTCSF,PR.PS-01,Configuration management,Establish and apply configuration management practices.
+NISTCSF,PR.DS-11,Data backups,Create protect maintain and test backups.
+NISTCSF,DE.CM-03,Personnel activity monitoring,Monitor personnel activity and technology usage for potentially adverse events.
+NISTCSF,PR.PS-06,Secure software development practices,Integrate secure software development practices and monitor performance.
+CIS,1,Inventory and Control of Enterprise Assets,Actively manage all enterprise assets.
+CIS,4,Secure Configuration of Enterprise Assets and Software,Establish and maintain secure configurations.
+CIS,5,Account Management,Use processes and tools to manage account credentials.
+CIS,6,Access Control Management,Create assign manage and revoke access credentials and privileges.
+CIS,7,Continuous Vulnerability Management,Continuously assess and remediate vulnerabilities.
+CIS,8,Audit Log Management,Collect alert review and retain audit logs.
+CIS,11,Data Recovery,Establish and maintain data recovery practices.
+CIS,15,Service Provider Management,Evaluate and manage service providers holding sensitive data or critical platforms.
+CIS,16,Application Software Security,Manage the security life cycle of software.
+CIS,17,Incident Response Management,Establish a program to detect and respond to incidents.
+SOC2,CC1.2,Board oversight,The board exercises oversight of internal control.
+SOC2,CC2.1,Quality information,The entity obtains or generates relevant quality information to support internal control.
+SOC2,CC3.2,Risk identification and analysis,The entity identifies and analyzes risks to achieving objectives.
+SOC2,CC5.3,Policy and procedure deployment,The entity deploys control activities through policies and procedures.
+SOC2,CC6.1,Logical and physical access controls,The entity implements logical and physical access controls to protect information assets.
+SOC2,CC6.2,Credential lifecycle,The entity authorizes registers and modifies access credentials and removes access when no longer authorized.
+SOC2,CC7.1,Configuration and vulnerability detection,The entity uses detection and monitoring to identify configuration changes and new vulnerabilities.
+SOC2,CC7.2,Security event monitoring,The entity monitors components and anomalies for security events.
+SOC2,CC7.3,Security event evaluation,The entity evaluates security events to determine whether they are incidents.
+SOC2,CC7.4,Incident response,The entity responds to identified security incidents.
+SOC2,CC8.1,Change management,The entity authorizes designs develops configures documents tests and implements changes.
+SOC2,CC9.1,Business disruption risk mitigation,The entity identifies and manages risks from potential business disruptions.
+SOC2,CC9.2,Vendor and business partner risk,The entity assesses and manages risks associated with vendors and business partners.

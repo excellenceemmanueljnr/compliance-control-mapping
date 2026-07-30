@@ -1,0 +1,6 @@
+id,name,version,publisher,source_url
+ISO27001,ISO/IEC 27001,2022 Annex A,International Organization for Standardization,https://www.iso.org/standard/27001
+NISTCSF,NIST Cybersecurity Framework,2.0,National Institute of Standards and Technology,https://www.nist.gov/cyberframework
+CIS,CIS Critical Security Controls,v8,Center for Internet Security,https://www.cisecurity.org/controls/v8
+SOC2,SOC 2 Trust Services Criteria,2017 criteria (2022 points of focus),AICPA,https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services
+
