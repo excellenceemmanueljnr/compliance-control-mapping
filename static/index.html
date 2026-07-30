@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Control Atlas — Compliance Mapping</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">Compliance intelligence workspace</p>
+      <h1>Control Atlas</h1>
+      <p class="lede">Trace ISO/IEC 27001 controls across NIST CSF, CIS Controls, and SOC 2.</p>
+    </div>
+    <div class="header-actions">
+      <button class="button secondary" id="review-log">Review log</button>
+      <button class="button" id="export">Export filtered CSV</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="notice">
+      <strong>Analyst crosswalk</strong>
+      <span>Mappings indicate conceptual overlap—not certification, equivalence, or operating effectiveness.</span>
+    </section>
+
+    <section class="metrics" id="metrics" aria-label="Mapping summary"></section>
+
+    <section class="workspace">
+      <aside class="filters">
+        <div class="panel-heading">
+          <p class="eyebrow">Scope</p>
+          <button class="text-button" id="reset">Reset</button>
+        </div>
+        <label>Search
+          <input type="search" id="q" placeholder="Control, title, rationale…">
+        </label>
+        <label>ISO source control
+          <select id="source_control"><option value="">All ISO controls</option></select>
+        </label>
+        <label>Target framework
+          <select id="target_framework">
+            <option value="">All frameworks</option>
+            <option value="NIST Cybersecurity Framework">NIST CSF 2.0</option>
+            <option value="CIS Critical Security Controls">CIS Controls v8</option>
+            <option value="SOC 2 Trust Services Criteria">SOC 2</option>
+          </select>
+        </label>
+        <label>Relationship
+          <select id="relationship">
+            <option value="">All relationships</option>
+            <option>partial</option><option>supporting</option><option>equivalent</option>
+          </select>
+        </label>
+        <label>Confidence
+          <select id="confidence">
+            <option value="">All confidence levels</option>
+            <option>high</option><option>medium</option><option>low</option>
+          </select>
+        </label>
+        <label>Review status
+          <select id="status">
+            <option value="">All statuses</option>
+            <option>draft</option><option>reviewed</option><option>approved</option>
+          </select>
+        </label>
+      </aside>
+
+      <section class="results">
+        <div class="results-heading">
+          <div><p class="eyebrow">Crosswalk</p><h2 id="result-count">Loading mappings…</h2></div>
+          <p class="muted">Select a row to inspect or review.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ISO source</th><th>Target</th><th>Relationship</th><th>Confidence</th><th>Status</th></tr></thead>
+            <tbody id="mapping-rows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="empty" hidden>No mappings match this scope.</div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="detail-dialog">
+    <form method="dialog" class="dialog-shell">
+      <button class="close" value="cancel" aria-label="Close">×</button>
+      <p class="eyebrow" id="detail-framework"></p>
+      <h2 id="detail-title"></h2>
+      <div class="mapping-path" id="detail-path"></div>
+      <h3>Mapping rationale</h3>
+      <p id="detail-rationale"></p>
+      <div class="detail-grid">
+        <div><span>Relationship</span><strong id="detail-relationship"></strong></div>
+        <div><span>Confidence</span><strong id="detail-confidence"></strong></div>
+        <div><span>Review status</span><strong id="detail-status"></strong></div>
+        <div><span>Reviewed on</span><strong id="detail-date"></strong></div>
+      </div>
+      <hr>
+      <h3>Record review decision</h3>
+      <label>Reviewer<input id="reviewer" maxlength="100" placeholder="Name or team" required></label>
+      <label>Status<select id="review-status"><option>draft</option><option>reviewed</option><option>approved</option></select></label>
+      <label>Review note<textarea id="review-note" maxlength="1000" rows="3" placeholder="Evidence checked, exceptions, or follow-up"></textarea></label>
+      <p class="form-error" id="form-error"></p>
+      <button type="button" class="button" id="save-review">Save review</button>
+    </form>
+  </dialog>
+
+  <dialog id="log-dialog">
+    <div class="dialog-shell">
+      <button class="close" id="close-log" aria-label="Close">×</button>
+      <p class="eyebrow">Governance</p><h2>Review audit trail</h2>
+      <div id="log-items" class="log-items"></div>
+    </div>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

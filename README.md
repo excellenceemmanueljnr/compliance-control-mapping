@@ -1,79 +1,100 @@
 # Compliance Control Mapping
 
-A reviewable starter crosswalk from ISO/IEC 27001:2022 Annex A controls to:
+A local, reviewable crosswalk workspace for tracing ISO/IEC 27001:2022 Annex A
+controls to NIST CSF 2.0, CIS Controls v8, and SOC 2 Trust Services Criteria.
 
-- NIST Cybersecurity Framework (CSF) 2.0
-- CIS Critical Security Controls v8
-- AICPA SOC 2 Trust Services Criteria
+## Delivered sprint
 
-## Phase 1 contents
+The project now includes:
 
-- Normalized SQLite control database
-- Versioned source data in CSV
-- Many-to-many mapping structure with strength, rationale, status, and provenance
-- Initial mappings for 12 ISO controls
-- Generated CSV crosswalk, HTML report, and Markdown comparison document
-- Read-only search CLI and deterministic report generator
+- a normalized SQLite control and mapping database;
+- version-controlled canonical CSV source data;
+- an interactive web dashboard with search and compound filters;
+- side-by-side mapping detail and rationale;
+- reviewer decisions with a database audit trail;
+- live filtered CSV export;
+- static CSV, matrix, HTML, Markdown, and coverage reports;
+- command-line search and source-data validation;
+- deterministic builds and HTTP/API integration tests.
 
-## Important interpretation note
+The seeded crosswalk contains 12 representative ISO controls and 43 mappings.
+It is an extensible starting set, not a complete reproduction of any licensed
+standard.
 
-These mappings are analyst-authored semantic crosswalks, not official equivalence
-statements or certifications. A mapping does not prove that a control is designed
-or operating effectively. Validate every mapping against licensed/current source
-materials and the organization's scope before relying on it for an audit.
-
-Only control identifiers and short, original summaries are stored. The repository
-does not reproduce the normative text of ISO standards or AICPA criteria.
-
-## Quick start
+## Run the application
 
 Python 3.10+ is the only requirement.
 
 ```bash
 python3 scripts/build.py
+python3 app.py
+```
+
+Open <http://127.0.0.1:8000>. The server binds to the local machine by default.
+
+Optional:
+
+```bash
+python3 app.py --port 8080
 python3 scripts/search.py "access"
 python3 scripts/search.py "A.5.15" --json
 ```
 
-Generated files:
-
-- `data/control_mapping.db`
-- `output/control_mapping.csv`
-- `output/report.html`
-- `output/control_comparison.md`
-
-To verify that generated outputs are current:
+## Validate and test
 
 ```bash
+python3 scripts/validate.py
 python3 scripts/build.py --check
 python3 -m unittest discover -s tests -v
 ```
 
+## Reports
+
+| Deliverable | Purpose |
+|---|---|
+| `output/control_mapping.csv` | Denormalized row-level mapping export |
+| `output/mapping_matrix.csv` | One row per ISO control with target identifiers grouped by framework |
+| `output/report.html` | Portable searchable static report |
+| `output/control_comparison.md` | Human-readable comparison document |
+| `output/coverage_report.md` | Scope and mapping-quality profile |
+
+The running application can also export the active filtered result set.
+
+## Review workflow
+
+Mappings start as `draft`. A reviewer can open a mapping, record their identity,
+select `reviewed` or `approved`, and add a note. Each decision creates a
+`review_events` record with previous status, new status, reviewer, note, and
+date.
+
+The canonical CSV files remain the reproducible baseline. Running
+`scripts/build.py` recreates the database and therefore clears runtime review
+events. Preserve review work by backing up `data/control_mapping.db` before a
+rebuild. See [operations.md](docs/operations.md).
+
 ## Data model
 
-`frameworks` identifies the source framework and version. `controls` stores a
-framework-specific control. `mappings` joins an ISO source control to one target
-control and records:
+- `frameworks`: framework identity, version, publisher, and publisher URL
+- `controls`: framework-specific code, title, and original short summary
+- `mappings`: ISO-to-target relationship, confidence, rationale, provenance,
+  status, and review date
+- `review_events`: append-only audit trail of application review decisions
+- `mapping_crosswalk`: denormalized reporting view
 
-- `relationship`: `equivalent`, `partial`, or `supporting`
-- `confidence`: `high`, `medium`, or `low`
-- `rationale`: why the concepts overlap
-- `status`: `draft`, `reviewed`, or `approved`
-- `source`: mapping provenance
-- `reviewed_on`: optional review date
+Relationship meanings and review rules are defined in
+[mapping-methodology.md](docs/mapping-methodology.md). The full schema is in
+[schema.sql](data/schema.sql).
 
-See [docs/mapping-methodology.md](docs/mapping-methodology.md) for review rules
-and [data/schema.sql](data/schema.sql) for the database definition.
+## Interpretation and licensing
 
-## Repository layout
+Mappings are analyst-authored semantic crosswalks, not official equivalence
+statements, legal advice, audit conclusions, or certifications. A mapping does
+not prove design or operating effectiveness. Validate each record against
+authorized current source material and the organization's scope before audit use.
 
-```text
-data/       canonical CSV data, schema, generated SQLite database
-docs/       methodology and sources
-output/     generated deliverables
-scripts/    build/export and search utilities
-tests/      integrity and behavior checks
-```
+This repository stores identifiers and short original summaries; it does not
+reproduce normative ISO or AICPA text. Publisher sources are listed in
+[sources.md](docs/sources.md).
 
 ## Version baseline
 
@@ -82,5 +103,17 @@ tests/      integrity and behavior checks
 | ISO/IEC | ISO/IEC 27001:2022 Annex A |
 | NIST | Cybersecurity Framework 2.0 |
 | CIS | CIS Critical Security Controls v8 |
-| AICPA | 2017 Trust Services Criteria (with revised points of focus – 2022) |
+| AICPA | 2017 Trust Services Criteria with revised points of focus (2022) |
+
+## Repository layout
+
+```text
+app.py      local HTTP application and JSON/CSV API
+data/       canonical CSV, schema, and generated SQLite database
+docs/       methodology, sources, and operating guidance
+output/     generated reports
+scripts/    build, validation, and command-line search
+static/     browser application
+tests/      integrity and API integration tests
+```
 

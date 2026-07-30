@@ -14,7 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUTPUT = ROOT / "output"
-GENERATED = ("control_mapping.csv", "report.html", "control_comparison.md")
+GENERATED = (
+    "control_mapping.csv", "report.html", "control_comparison.md",
+    "mapping_matrix.csv", "coverage_report.md",
+)
 
 
 def read_csv(name: str) -> list[dict[str, str]]:
@@ -85,7 +88,7 @@ def crosswalk_rows(database: Path) -> list[dict[str, str]]:
 
 def export_csv(rows: list[dict[str, str]], path: Path) -> None:
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -118,6 +121,69 @@ def render_markdown(rows: list[dict[str, str]]) -> str:
                 f"{item['relationship']} | {item['confidence']} | {rationale} |"
             )
         lines.append("")
+    return "\n".join(lines)
+
+
+def export_matrix(rows: list[dict[str, str]], path: Path) -> None:
+    grouped: dict[tuple[str, str], dict[str, list[str]]] = defaultdict(
+        lambda: defaultdict(list)
+    )
+    for row in rows:
+        grouped[(row["source_control"], row["source_title"])][
+            row["target_framework"]
+        ].append(row["target_control"])
+    fields = ["iso_control", "iso_title", "nist_csf", "cis_controls", "soc_2"]
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        for (code, title), targets in grouped.items():
+            writer.writerow({
+                "iso_control": code,
+                "iso_title": title,
+                "nist_csf": "; ".join(targets["NIST Cybersecurity Framework"]),
+                "cis_controls": "; ".join(targets["CIS Critical Security Controls"]),
+                "soc_2": "; ".join(targets["SOC 2 Trust Services Criteria"]),
+            })
+
+
+def render_coverage(rows: list[dict[str, str]]) -> str:
+    iso_controls = {(row["source_control"], row["source_title"]) for row in rows}
+    target_counts: dict[str, int] = defaultdict(int)
+    relationship_counts: dict[str, int] = defaultdict(int)
+    confidence_counts: dict[str, int] = defaultdict(int)
+    for row in rows:
+        target_counts[row["target_framework"]] += 1
+        relationship_counts[row["relationship"]] += 1
+        confidence_counts[row["confidence"]] += 1
+    lines = [
+        "# Mapping coverage report", "",
+        "> Coverage describes the seeded crosswalk only. It is not a compliance score.",
+        "",
+        f"- ISO controls in scope: {len(iso_controls)}",
+        f"- Total mappings: {len(rows)}",
+        f"- Draft mappings: {sum(row['status'] == 'draft' for row in rows)}",
+        "", "## Mappings by target framework", "",
+        "| Framework | Mappings |", "|---|---:|",
+    ]
+    lines.extend(f"| {key} | {value} |" for key, value in sorted(target_counts.items()))
+    lines.extend(["", "## Mapping quality profile", "",
+                  "| Dimension | Value | Count |", "|---|---|---:|"])
+    lines.extend(
+        f"| Relationship | {key} | {value} |"
+        for key, value in sorted(relationship_counts.items())
+    )
+    lines.extend(
+        f"| Confidence | {key} | {value} |"
+        for key, value in sorted(confidence_counts.items())
+    )
+    lines.extend([
+        "", "## Review priorities", "",
+        "1. Independently review every draft against authorized normative sources.",
+        "2. Resolve low-confidence supporting mappings before audit reliance.",
+        "3. Expand beyond the representative ISO control set according to organizational scope.",
+        "4. Record evidence applicability separately from semantic framework alignment.",
+        "",
+    ])
     return "\n".join(lines)
 
 
@@ -179,6 +245,8 @@ def generate(directory: Path, database: Path) -> None:
     export_csv(rows, directory / GENERATED[0])
     (directory / GENERATED[1]).write_text(render_html(rows), encoding="utf-8")
     (directory / GENERATED[2]).write_text(render_markdown(rows), encoding="utf-8")
+    export_matrix(rows, directory / GENERATED[3])
+    (directory / GENERATED[4]).write_text(render_coverage(rows), encoding="utf-8")
 
 
 def main() -> int:
@@ -210,4 +278,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

@@ -1,0 +1,13 @@
+iso_control,iso_title,nist_csf,cis_controls,soc_2
+A.5.1,Policies for information security,GV.PO-01,4,CC5.3
+A.5.15,Access control,PR.AA-05,5; 6,CC6.1; CC6.2
+A.5.19,Information security in supplier relationships,GV.SC-07; GV.SC-08,15,CC9.2
+A.5.23,Information security for use of cloud services,GV.SC-07,15,CC9.2
+A.5.24,Information security incident management planning and preparation,GV.SC-10; RS.MA-01,17,CC7.4
+A.5.30,ICT readiness for business continuity,RC.RP-01,11,CC9.1
+A.8.13,Information backup,PR.DS-11,11,CC9.1
+A.8.15,Logging,DE.CM-03,8,CC7.2; CC7.3
+A.8.25,Secure development life cycle,PR.PS-06,16,CC8.1
+A.8.28,Secure coding,PR.PS-06,16,CC8.1
+A.8.8,Management of technical vulnerabilities,ID.RA-01; ID.RA-08,7,CC7.1
+A.8.9,Configuration management,PR.PS-01,4,CC7.1; CC8.1

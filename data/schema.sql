@@ -31,6 +31,18 @@ CREATE TABLE mappings (
     UNIQUE (source_control_id, target_control_id)
 );
 
+CREATE TABLE review_events (
+    id INTEGER PRIMARY KEY,
+    mapping_id INTEGER NOT NULL REFERENCES mappings(id),
+    previous_status TEXT NOT NULL,
+    new_status TEXT NOT NULL,
+    reviewer TEXT NOT NULL,
+    note TEXT NOT NULL DEFAULT '',
+    reviewed_on TEXT NOT NULL,
+    CHECK (previous_status IN ('draft', 'reviewed', 'approved')),
+    CHECK (new_status IN ('draft', 'reviewed', 'approved'))
+);
+
 CREATE INDEX idx_controls_code ON controls(control_code);
 CREATE INDEX idx_controls_title ON controls(title);
 CREATE INDEX idx_mappings_source ON mappings(source_control_id);
@@ -38,6 +50,7 @@ CREATE INDEX idx_mappings_target ON mappings(target_control_id);
 
 CREATE VIEW mapping_crosswalk AS
 SELECT
+    m.id AS mapping_id,
     sf.name AS source_framework,
     sf.version AS source_version,
     sc.control_code AS source_control,
@@ -57,4 +70,3 @@ JOIN controls sc ON sc.id = m.source_control_id
 JOIN frameworks sf ON sf.id = sc.framework_id
 JOIN controls tc ON tc.id = m.target_control_id
 JOIN frameworks tf ON tf.id = tc.framework_id;
-
